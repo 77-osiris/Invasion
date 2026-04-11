@@ -10,16 +10,16 @@ class Settings:
         self.ship_limit = 3
 
         # Bullet settings
-        self.bullet_width = 8
+        self.bullet_width = 1500
         self.bullet_height = 15
         self.bullet_colour = (250, 0, 0)
 
         #alien settings
         self.fleet_drop_speed = 20
-
+        self.alien_speed = 2
         self.speedup_scale = 1.1
         self.score_scale = 1.5
-
+        #self.bullets_allowed = 3
         self.initialize_dynamic_settings()
 
 
@@ -27,11 +27,9 @@ class Settings:
         '''initialize settings that change throughout the game'''
         self.ship_speed = 1.5
         self.bullet_speed = 2.5
-        self.alien_speed = 1.0
+        self.alien_speed = 2
         self.alien_points = 50
         self.bullets_allowed = 3
-
-
         #fleet direction of 1 represents right movement and -1 left
         self.fleet_direction = 1
 
@@ -45,17 +43,18 @@ class Settings:
 
 
     def initialize_medium_settings(self):
-        self.ship_speed = 1.5
-        self.bullet_speed = 2.5
-        self.alien_speed = 1.2
-        self.bullets_allowed = 3
-
-        self.fleet_direction = 1
+        #self.ship_speed = 1.5
+        #self.bullet_speed = 2.5
+        #self.fleet_direction = 1
+        self.alien_speed = self.alien_speed * 1.25
+        self.bullets_allowed = self.bullets_allowed - 1
+        self.alien_points = int(self.alien_points * 1.25)
 
     
     def initialize_hard_settings(self):
-        self.ship_speed = 1.5
-        self.bullet_speed = 2.0
-        self.alien_speed = 1.5
-        self.bullets_allowed = 1
-        self.fleet_direction = 1
+        #self.ship_speed = 1.5
+        #self.bullet_speed = 2.5
+        #self.fleet_direction = 1
+        self.alien_speed = self.alien_speed * 1.5
+        self.bullets_allowed = self.bullets_allowed - 2
+        self.alien_points = int(self.alien_points * 1.5)

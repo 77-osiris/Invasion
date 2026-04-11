@@ -37,7 +37,7 @@ class Game:
 
         # Start Alien Invasion in an active state
         self.game_active = False
-        self.play_button = Button(self, "Play")
+        #self.play_button = Button(self, "Play")
 
         self.easy_button = Button(self, "Easy")
         self.medium_button = Button(self, "Medium")
@@ -73,38 +73,28 @@ class Game:
                 self._check_keyup_events(event)
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 mouse_pos = pygame.mouse.get_pos()
-                #self._check_play_button(mouse_pos)
                 self._check_difficulty_button(mouse_pos)
 
 
-    #'''Start  a new game when the player clicks Play'''
-    '''def _check_play_button(self, mouse_pos):
-        
-        button_clicked = self.play_button.rect.collidepoint(mouse_pos)
-        if button_clicked and not self.game_active:
-            # Reset the game settings
-            self.settings.initialize_dynamic_settings()
-            self._start_game()'''
-
-    
+    #Start  a new game when the player selects a difficulty
     def _check_difficulty_button(self, mouse_pos):
         ''' Set the starting difficulty of the game'''
         easy_clicked = self.easy_button.rect.collidepoint(mouse_pos)
         medium_clicked = self.medium_button.rect.collidepoint(mouse_pos)
         hard_clicked = self.hard_button.rect.collidepoint(mouse_pos)
-        if easy_clicked and not self.game_active:
-            #Set the difficulty to easy
+        if not self.game_active:
             self.settings.initialize_dynamic_settings()
-            self._start_game()
-        elif medium_clicked and not self.game_active:
-            # set the difficulty to medium
-            self.settings.initialize_medium_settings()
-            self._start_game()
-        elif hard_clicked and not self.game_active:
-            self.settings.initialize_hard_settings()
-            self._start_game()
-
-            
+            if easy_clicked:
+                #Set the difficulty to easy
+                self._start_game()
+            elif medium_clicked:
+                # set the difficulty to medium
+                self.settings.initialize_medium_settings()
+                self._start_game()
+                # set the difficulty to hard
+            elif hard_clicked:
+                self.settings.initialize_hard_settings()
+                self._start_game()
 
 
     def _start_game(self):
@@ -294,7 +284,6 @@ class Game:
 
 
 if __name__ == '__main__':
-    print(globals())
     game = Game()
     game.run_game()
 

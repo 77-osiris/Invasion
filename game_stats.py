@@ -15,8 +15,11 @@ class GameStats:
         self.level = 1
 
     def get_high_score(self):
-        with open ("high_score.txt", "r") as f:
-            self.high_score = int(f.readline())
+        try:
+            with open ("high_score.txt", "r") as f:
+                self.high_score = int(f.readline())
+        except (FileNotFoundError, ValueError):
+            self.high_score = 0
 
     def store_high_score(self):
         high_score_str = str(self.high_score)
